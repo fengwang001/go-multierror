@@ -40,6 +40,9 @@ func (e *Error) ErrorOrNil() error {
 }
 
 func (e *Error) GoString() string {
+	if e == nil {
+		return "(*multierror.Error)(nil)"
+	}
 	return fmt.Sprintf("*%#v", *e)
 }
 
